@@ -1,5 +1,5 @@
 --[[
-    RICK MODZ — Aimbot + ESP Box
+    RICK MODZ — Modern Edition (Aimbot + ESP)
     Key API : https://acusarick-key-vault.base44.app/api/keys/validate
     Bot     : https://t.me/rickminiacusa_bot
     Canal 1 : https://whatsapp.com/channel/0029Vb8ti5G8aKvDsq1m0n1T
@@ -33,7 +33,7 @@ local function copy(t)
 end
 
 -- ============================================================
--- KEY
+-- SISTEMA DE KEY
 -- ============================================================
 local function validateKey(key)
     if not key or key == "" then return false, "Key vacía" end
@@ -67,12 +67,12 @@ local function showKeyUI(onSuccess)
     gui.Parent = HUI()
 
     local f = Instance.new("Frame", gui)
-    f.Size = UDim2.new(0, 400, 0, 280)
-    f.Position = UDim2.new(0.5, -200, 0.5, -140)
-    f.BackgroundColor3 = Color3.fromRGB(18, 18, 26)
+    f.Size = UDim2.new(0, 400, 0, 260)
+    f.Position = UDim2.new(0.5, -200, 0.5, -130)
+    f.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
     f.BorderSizePixel = 0
-    Instance.new("UICorner", f).CornerRadius = UDim.new(0, 10)
-    local s = Instance.new("UIStroke", f); s.Color = Color3.fromRGB(255, 50, 50); s.Thickness = 2
+    Instance.new("UICorner", f).CornerRadius = UDim.new(0, 12)
+    local s = Instance.new("UIStroke", f); s.Color = Color3.fromRGB(255, 50, 50); s.Thickness = 1.5
 
     local title = Instance.new("TextLabel", f)
     title.Size = UDim2.new(1, 0, 0, 55); title.BackgroundTransparency = 1
@@ -80,22 +80,22 @@ local function showKeyUI(onSuccess)
     title.Font = Enum.Font.GothamBold; title.TextScaled = true
 
     local sub = Instance.new("TextLabel", f)
-    sub.Size = UDim2.new(1, 0, 0, 22); sub.Position = UDim2.new(0, 0, 0, 52)
-    sub.BackgroundTransparency = 1; sub.Text = "Aimbot + ESP Box"
-    sub.TextColor3 = Color3.fromRGB(180, 180, 190); sub.Font = Enum.Font.Gotham; sub.TextSize = 14
+    sub.Size = UDim2.new(1, 0, 0, 22); sub.Position = UDim2.new(0, 0, 0, 50)
+    sub.BackgroundTransparency = 1; sub.Text = "Verificación de Seguridad"
+    sub.TextColor3 = Color3.fromRGB(150, 150, 160); sub.Font = Enum.Font.Gotham; sub.TextSize = 13
 
     local box = Instance.new("TextBox", f)
     box.Size = UDim2.new(0.85, 0, 0, 42); box.Position = UDim2.new(0.075, 0, 0.33, 0)
-    box.BackgroundColor3 = Color3.fromRGB(38, 38, 50); box.TextColor3 = Color3.fromRGB(255, 255, 255)
-    box.PlaceholderText = "Pega tu key aquí..."; box.PlaceholderColor3 = Color3.fromRGB(130, 130, 140)
-    box.Text = ""; box.ClearTextOnFocus = false; box.Font = Enum.Font.Gotham; box.TextSize = 16
-    Instance.new("UICorner", box).CornerRadius = UDim.new(0, 6)
+    box.BackgroundColor3 = Color3.fromRGB(25, 25, 35); box.TextColor3 = Color3.fromRGB(255, 255, 255)
+    box.PlaceholderText = "Pega tu key aquí..."; box.PlaceholderColor3 = Color3.fromRGB(100, 100, 110)
+    box.Text = ""; box.ClearTextOnFocus = false; box.Font = Enum.Font.Gotham; box.TextSize = 15
+    Instance.new("UICorner", box).CornerRadius = UDim.new(0, 8)
 
     local btn = Instance.new("TextButton", f)
     btn.Size = UDim2.new(0.45, 0, 0, 42); btn.Position = UDim2.new(0.275, 0, 0.52, 0)
     btn.BackgroundColor3 = Color3.fromRGB(255, 50, 50); btn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    btn.Text = "Validar"; btn.Font = Enum.Font.GothamBold; btn.TextSize = 16
-    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 6)
+    btn.Text = "Acceder"; btn.Font = Enum.Font.GothamBold; btn.TextSize = 15
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 8)
 
     local status = Instance.new("TextLabel", f)
     status.Size = UDim2.new(0.9, 0, 0, 25); status.Position = UDim2.new(0.05, 0, 0.72, 0)
@@ -105,13 +105,13 @@ local function showKeyUI(onSuccess)
 
     local getKey = Instance.new("TextButton", f)
     getKey.Size = UDim2.new(0.85, 0, 0, 30); getKey.Position = UDim2.new(0.075, 0, 0.83, 0)
-    getKey.BackgroundColor3 = Color3.fromRGB(45, 45, 62); getKey.TextColor3 = Color3.fromRGB(200, 200, 255)
-    getKey.Text = "Obtener Key en Telegram"; getKey.Font = Enum.Font.Gotham; getKey.TextSize = 14
-    Instance.new("UICorner", getKey).CornerRadius = UDim.new(0, 6)
+    getKey.BackgroundColor3 = Color3.fromRGB(30, 30, 45); getKey.TextColor3 = Color3.fromRGB(180, 180, 220)
+    getKey.Text = "Obtener Key en Telegram"; getKey.Font = Enum.Font.Gotham; getKey.TextSize = 13
+    Instance.new("UICorner", getKey).CornerRadius = UDim.new(0, 8)
 
     getKey.MouseButton1Click:Connect(function()
         copy(KEY_BOT)
-        status.Text = "Link copiado."
+        status.Text = "Link copiado al portapapeles."
         status.TextColor3 = Color3.fromRGB(100, 255, 100)
     end)
 
@@ -121,24 +121,25 @@ local function showKeyUI(onSuccess)
         task.spawn(function()
             local ok, msg = validateKey(box.Text)
             if ok then
-                status.Text = "Key correcta."
+                status.Text = "Acceso concedido."
                 status.TextColor3 = Color3.fromRGB(100, 255, 100)
-                task.wait(0.4); gui:Destroy(); onSuccess()
+                task.wait(0.5); gui:Destroy(); onSuccess()
             else
                 status.Text = "Error: " .. tostring(msg)
                 status.TextColor3 = Color3.fromRGB(255, 100, 100)
-                log("Key inválida: " .. tostring(msg))
             end
         end)
     end)
 end
 
 -- ============================================================
--- MENÚ
+-- MENÚ PRINCIPAL (FLUENT UI)
 -- ============================================================
 local function startMenu()
-    local Rayfield = loadstring(game:HttpGet(
-        "https://raw.githubusercontent.com/shlexware/Rayfield/main/source", true))()
+    -- Cargar Fluent UI (La interfaz más moderna para Roblox)
+    local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+    local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/Addons/SaveManager.lua"))()
+    local InterfaceManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/Addons/InterfaceManager.lua"))()
 
     local Players          = game:GetService("Players")
     local RunService       = game:GetService("RunService")
@@ -149,31 +150,35 @@ local function startMenu()
     local Camera      = Workspace.CurrentCamera
 
     if not Drawing then
-        log("Executor sin Drawing API. ESP Box no funcionará.")
-        return
+        log("Executor sin Drawing API. El ESP no funcionará.")
     end
 
-    -- ---------- Estado ----------
+    -- Configuración Global
     local S = {
+        -- Aimbot
         aimbot = false,
-        aimKey = Enum.UserInputType.MouseButton2,
-        aimMode = "Enemigos",
+        aimKey = "Clic Derecho",
+        aimMode = "Jugadores", -- Por defecto en Jugadores para Rivals
         aimPart = "Head",
         aimFOV = 150,
         aimSmooth = 0.25,
         showFOV = true,
+        teamCheck = true,
+        wallCheck = true,
+        -- ESP
         espPlayers = true,
-        espEnemies = true,
+        espEnemies = false, -- Apagado por defecto para PvP
         espNames = true,
         espHealth = true,
         espDistance = true,
-        espMaxDist = 2000,
+        espMaxDist = 1000,
         espColorPlayers = Color3.fromRGB(0, 200, 255),
         espColorEnemies = Color3.fromRGB(255, 60, 60),
     }
 
     local aiming = false
 
+    -- Helpers
     local function getChar() return LocalPlayer.Character end
     local function getHRP()
         local c = getChar(); return c and c:FindFirstChild("HumanoidRootPart")
@@ -186,21 +191,43 @@ local function startMenu()
             for _, m in ipairs(folder:GetChildren()) do
                 local hum = m:FindFirstChildOfClass("Humanoid")
                 local hrp = m:FindFirstChild("HumanoidRootPart")
-                if hum and hrp and hum.Health > 0 then
-                    table.insert(list, m)
-                end
+                if hum and hrp and hum.Health > 0 then table.insert(list, m) end
             end
         end
         return list
     end
 
+    -- Búsqueda de objetivos (CORREGIDO PARA RIVALS / PVP)
     local function getTargets()
         local t = {}
         if S.aimMode == "Jugadores" then
             for _, plr in ipairs(Players:GetPlayers()) do
                 if plr ~= LocalPlayer and plr.Character then
                     local hum = plr.Character:FindFirstChildOfClass("Humanoid")
-                    if hum and hum.Health > 0 then table.insert(t, plr.Character) end
+                    local hrp = plr.Character:FindFirstChild("HumanoidRootPart")
+                    local part = plr.Character:FindFirstChild(S.aimPart) or hrp
+                    
+                    if hum and hum.Health > 0 and hrp and part then
+                        local validTarget = true
+                        
+                        -- Team Check
+                        if S.teamCheck and plr.Team and LocalPlayer.Team then
+                            if plr.Team == LocalPlayer.Team then validTarget = false end
+                        end
+                        
+                        -- Wall Check
+                        if validTarget and S.wallCheck then
+                            local rayParams = RaycastParams.new()
+                            rayParams.FilterDescendantsInstances = {plr.Character, LocalPlayer.Character}
+                            rayParams.FilterType = Enum.RaycastFilterType.Exclude
+                            local origin = Camera.CFrame.Position
+                            local direction = (part.Position - origin)
+                            local ray = Workspace:Raycast(origin, direction, rayParams)
+                            if ray then validTarget = false end
+                        end
+                        
+                        if validTarget then table.insert(t, plr.Character) end
+                    end
                 end
             end
         else
@@ -209,7 +236,7 @@ local function startMenu()
         return t
     end
 
-    -- ---------- FOV Circle ----------
+    -- FOV Circle
     local fovCircle = Drawing.new("Circle")
     fovCircle.Thickness = 1.5
     fovCircle.NumSides = 64
@@ -218,7 +245,7 @@ local function startMenu()
     fovCircle.Transparency = 1
     fovCircle.Visible = false
 
-    -- ---------- Aimbot ----------
+    -- Aimbot Logic
     local function getAimbotTarget()
         local hrp = getHRP()
         if not hrp then return nil end
@@ -240,10 +267,16 @@ local function startMenu()
 
     UserInputService.InputBegan:Connect(function(input, gp)
         if gp then return end
-        if input.UserInputType == S.aimKey then aiming = true end
+        if (S.aimKey == "Clic Derecho" and input.UserInputType == Enum.UserInputType.MouseButton2) or
+           (S.aimKey == "Clic Izquierdo" and input.UserInputType == Enum.UserInputType.MouseButton1) then
+            aiming = true
+        end
     end)
     UserInputService.InputEnded:Connect(function(input)
-        if input.UserInputType == S.aimKey then aiming = false end
+        if (S.aimKey == "Clic Derecho" and input.UserInputType == Enum.UserInputType.MouseButton2) or
+           (S.aimKey == "Clic Izquierdo" and input.UserInputType == Enum.UserInputType.MouseButton1) then
+            aiming = false
+        end
     end)
 
     RunService.RenderStepped:Connect(function()
@@ -255,46 +288,30 @@ local function startMenu()
             fovCircle.Visible = false
         end
 
-        if not S.aimbot or not aiming then return end
-        local target = getAimbotTarget()
-        if not target then return end
-        local desired = CFrame.new(Camera.CFrame.Position, target.Position)
-        Camera.CFrame = Camera.CFrame:Lerp(desired, S.aimSmooth)
+        if S.aimbot and aiming then
+            local target = getAimbotTarget()
+            if target then
+                local desired = CFrame.new(Camera.CFrame.Position, target.Position)
+                Camera.CFrame = Camera.CFrame:Lerp(desired, S.aimSmooth)
+            end
+        end
     end)
 
-    -- ---------- ESP Box ----------
+    -- ESP Box Logic
     local espPool = {}
-
-    local function newDrawing(class)
-        local ok, d = pcall(function() return Drawing.new(class) end)
-        return ok and d or nil
-    end
-
+    
     local function createEspFor(char)
-        if not char or espPool[char] then return end
-        local box  = newDrawing("Square")
-        local name = newDrawing("Text")
-        local hBg  = newDrawing("Line")
-        local hFg  = newDrawing("Line")
-        local dist = newDrawing("Text")
-        if not box then return end
+        if not char or espPool[char] or not Drawing then return end
+        local box  = Drawing.new("Square")
+        local name = Drawing.new("Text")
+        local hBg  = Drawing.new("Line")
+        local hFg  = Drawing.new("Line")
+        local dist = Drawing.new("Text")
 
-        box.Thickness = 1.5
-        box.Filled = false
-        box.Transparency = 1
-
-        name.Center = true
-        name.Outline = true
-        name.Size = 14
-        name.Font = 2
-
-        hBg.Thickness = 4
-        hFg.Thickness = 4
-
-        dist.Center = true
-        dist.Outline = true
-        dist.Size = 12
-        dist.Font = 2
+        box.Thickness = 1.5; box.Filled = false; box.Transparency = 1
+        name.Center = true; name.Outline = true; name.Size = 14; name.Font = 2
+        hBg.Thickness = 4; hFg.Thickness = 4
+        dist.Center = true; dist.Outline = true; dist.Size = 12; dist.Font = 2
 
         espPool[char] = { box = box, name = name, hBg = hBg, hFg = hFg, dist = dist }
     end
@@ -319,34 +336,25 @@ local function startMenu()
         local myHrp = getHRP()
 
         if not hrp or not head or not hum or hum.Health <= 0 or not myHrp then
-            e.box.Visible = false; e.name.Visible = false
-            e.hBg.Visible = false; e.hFg.Visible = false; e.dist.Visible = false
-            return
+            for _, d in pairs(e) do d.Visible = false end; return
         end
 
         local distance = (hrp.Position - myHrp.Position).Magnitude
         if distance > S.espMaxDist then
-            e.box.Visible = false; e.name.Visible = false
-            e.hBg.Visible = false; e.hFg.Visible = false; e.dist.Visible = false
-            return
+            for _, d in pairs(e) do d.Visible = false end; return
         end
 
-        local topWorld = (head.CFrame * CFrame.new(0, 0.5, 0)).Position
-        local botWorld = (hrp.CFrame * CFrame.new(0, -3, 0)).Position
-        local topP, onTop = Camera:WorldToViewportPoint(topWorld)
-        local botP, onBot = Camera:WorldToViewportPoint(botWorld)
+        local topP, onTop = Camera:WorldToViewportPoint((head.CFrame * CFrame.new(0, 0.5, 0)).Position)
+        local botP, onBot = Camera:WorldToViewportPoint((hrp.CFrame * CFrame.new(0, -3, 0)).Position)
 
         if not (onTop and onBot) or topP.Z <= 0 or botP.Z <= 0 then
-            e.box.Visible = false; e.name.Visible = false
-            e.hBg.Visible = false; e.hFg.Visible = false; e.dist.Visible = false
-            return
+            for _, d in pairs(e) do d.Visible = false end; return
         end
 
         local height = math.abs(botP.Y - topP.Y)
         local width  = height * 0.5
         local x = botP.X - width / 2
         local y = topP.Y
-
         local color = isEnemy and S.espColorEnemies or S.espColorPlayers
 
         e.box.Position = Vector2.new(x, y)
@@ -359,124 +367,120 @@ local function startMenu()
             e.name.Color = color
             e.name.Position = Vector2.new(topP.X, y - 16)
             e.name.Visible = true
-        else
-            e.name.Visible = false
-        end
+        else e.name.Visible = false end
 
         if S.espHealth then
             local pct = math.clamp(hum.Health / hum.MaxHealth, 0, 1)
             local barX = x - 6
-            local barTop = y
-            local barBot = y + height
-            e.hBg.From = Vector2.new(barX, barTop)
-            e.hBg.To   = Vector2.new(barX, barBot)
-            e.hBg.Color = Color3.fromRGB(0, 0, 0)
-            e.hBg.Visible = true
-
-            e.hFg.From = Vector2.new(barX, barBot - height * pct)
-            e.hFg.To   = Vector2.new(barX, barBot)
-            e.hFg.Color = Color3.fromRGB(255 * (1 - pct), 255 * pct, 0)
-            e.hFg.Visible = true
-        else
-            e.hBg.Visible = false; e.hFg.Visible = false
-        end
+            e.hBg.From = Vector2.new(barX, y); e.hBg.To = Vector2.new(barX, y + height)
+            e.hBg.Color = Color3.fromRGB(0, 0, 0); e.hBg.Visible = true
+            e.hFg.From = Vector2.new(barX, y + height - height * pct); e.hFg.To = Vector2.new(barX, y + height)
+            e.hFg.Color = Color3.fromRGB(255 * (1 - pct), 255 * pct, 0); e.hFg.Visible = true
+        else e.hBg.Visible = false; e.hFg.Visible = false end
 
         if S.espDistance then
             e.dist.Text = string.format("%d m", math.floor(distance))
             e.dist.Color = color
             e.dist.Position = Vector2.new(botP.X, botP.Y + 4)
             e.dist.Visible = true
-        else
-            e.dist.Visible = false
-        end
+        else e.dist.Visible = false end
     end
 
     local function refreshEspPool()
         local wanted = {}
         if S.espPlayers then
             for _, plr in ipairs(Players:GetPlayers()) do
-                if plr ~= LocalPlayer and plr.Character then
-                    wanted[plr.Character] = false
-                end
+                if plr ~= LocalPlayer and plr.Character then wanted[plr.Character] = false end
             end
         end
         if S.espEnemies then
-            for _, m in ipairs(getEnemies()) do
-                wanted[m] = true
-            end
+            for _, m in ipairs(getEnemies()) do wanted[m] = true end
         end
-
-        for char in pairs(espPool) do
-            if not wanted[char] then removeEspFor(char) end
-        end
+        for char in pairs(espPool) do if not wanted[char] then removeEspFor(char) end end
         for char in pairs(wanted) do createEspFor(char) end
     end
 
     RunService.RenderStepped:Connect(function()
-        if not (S.espPlayers or S.espEnemies) then
-            clearAllEsp(); return
-        end
+        if not Drawing then return end
+        if not (S.espPlayers or S.espEnemies) then clearAllEsp(); return end
         if tick() - (refreshEspPool._last or 0) > 0.5 then
             refreshEspPool._last = tick()
             refreshEspPool()
         end
         for char, _ in pairs(espPool) do
-            local isEnemy = S.espEnemies and char.Parent == Workspace:FindFirstChild("Enemies")
-            if S.espPlayers then
-                local plr = Players:GetPlayerFromCharacter(char)
-                if plr and plr ~= LocalPlayer then isEnemy = false end
-            end
+            local isEnemy = false
+            if S.espEnemies and char.Parent == Workspace:FindFirstChild("Enemies") then isEnemy = true end
             updateEspFor(char, isEnemy)
         end
     end)
 
-    -- ---------- UI ----------
-    local Window = Rayfield:CreateWindow({
-        Name = "RICK MODZ | Aimbot + ESP",
-        LoadingTitle = "RICK MODZ",
-        LoadingSubtitle = "Aimbot + ESP Box",
-        Theme = "DarkBlue",
-        ToggleUIKeybind = Enum.KeyCode.RightShift,
-    })
-
-    local tabAim = Window:CreateTab("🎯 Aimbot", nil)
-    tabAim:CreateToggle({ Name = "Aimbot", CurrentValue = false, Callback = function(v) S.aimbot = v end })
-    tabAim:CreateDropdown({
-        Name = "Modo", Options = { "Enemigos", "Jugadores" }, CurrentOption = { "Enemigos" },
-        MultipleOptions = false, Callback = function(o) S.aimMode = type(o) == "table" and o[1] or o end,
-    })
-    tabAim:CreateDropdown({
-        Name = "Parte objetivo", Options = { "Head", "HumanoidRootPart", "UpperTorso" }, CurrentOption = { "Head" },
-        MultipleOptions = false, Callback = function(o) S.aimPart = type(o) == "table" and o[1] or o end,
-    })
-    tabAim:CreateSlider({ Name = "FOV", Range = { 20, 800 }, Increment = 5, CurrentValue = 150, Callback = function(v) S.aimFOV = v end })
-    tabAim:CreateSlider({ Name = "Suavidad (aim)", Range = { 0.05, 1 }, Increment = 0.05, CurrentValue = 0.25, Callback = function(v) S.aimSmooth = v end })
-    tabAim:CreateToggle({ Name = "Mostrar FOV", CurrentValue = true, Callback = function(v) S.showFOV = v end })
-    tabAim:CreateToggle({
-        Name = "Aim con clic derecho", CurrentValue = true,
-        Callback = function(v) S.aimKey = v and Enum.UserInputType.MouseButton2 or Enum.UserInputType.MouseButton1 end,
-    })
-
-    local tabEsp = Window:CreateTab("📦 ESP Box", nil)
-    tabEsp:CreateToggle({ Name = "ESP Jugadores", CurrentValue = true, Callback = function(v) S.espPlayers = v end })
-    tabEsp:CreateToggle({ Name = "ESP Enemigos", CurrentValue = true, Callback = function(v) S.espEnemies = v end })
-    tabEsp:CreateToggle({ Name = "Mostrar Nombre", CurrentValue = true, Callback = function(v) S.espNames = v end })
-    tabEsp:CreateToggle({ Name = "Mostrar Vida", CurrentValue = true, Callback = function(v) S.espHealth = v end })
-    tabEsp:CreateToggle({ Name = "Mostrar Distancia", CurrentValue = true, Callback = function(v) S.espDistance = v end })
-    tabEsp:CreateSlider({ Name = "Distancia máxima", Range = { 100, 5000 }, Increment = 100, CurrentValue = 2000, Suffix = " m", Callback = function(v) S.espMaxDist = v end })
-    tabEsp:CreateButton({ Name = "Color Jugadores (azul)", Callback = function() S.espColorPlayers = Color3.fromRGB(0, 200, 255) end })
-    tabEsp:CreateButton({ Name = "Color Enemigos (rojo)", Callback = function() S.espColorEnemies = Color3.fromRGB(255, 60, 60) end })
-
-    local tabLinks = Window:CreateTab("🔗 Links", nil)
-    tabLinks:CreateButton({ Name = "Copiar bot de Keys", Callback = function() copy(KEY_BOT) end })
-    tabLinks:CreateButton({ Name = "Copiar Canal 1", Callback = function() copy(UPDATE_CHANNEL_1) end })
-    tabLinks:CreateButton({ Name = "Copiar Canal 2", Callback = function() copy(UPDATE_CHANNEL_2) end })
-
-    Rayfield:Notify({
+    -- ============================================================
+    -- CREACIÓN DE LA INTERFAZ FLUENT (MODERNA)
+    -- ============================================================
+    local Window = Fluent:CreateWindow({
         Title = "RICK MODZ",
-        Content = "Aimbot + ESP Box cargado.",
-        Duration = 4,
+        SubTitle = "Modern UI",
+        TabWidth = 160,
+        Size = UDim2.fromOffset(580, 460),
+        Acrylic = true, -- Efecto cristal esmerilado
+        Theme = "Dark",
+        MinimizeKey = Enum.KeyCode.RightControl
     })
-end
 
-showKeyUI(startMenu)
+    local Tabs = {
+        Aimbot = Window:AddTab({ Title = "Aimbot", Icon = "crosshair" }),
+        Visuals = Window:AddTab({ Title = "Visuales", Icon = "eye" }),
+        Settings = Window:AddTab({ Title = "Ajustes", Icon = "settings" }),
+    }
+
+    -- --- TAB AIMBOT ---
+    local aimSection = Tabs.Aimbot:AddSection("Configuración de Puntería")
+
+    aimSection:AddToggle("AimbotToggle", { Title = "Activar Aimbot", Default = false }):OnChanged(function(v)
+        S.aimbot = v
+    end)
+
+    aimSection:AddDropdown("AimMode", {
+        Title = "Modo de Objetivo",
+        Values = { "Jugadores", "Enemigos (NPCs)" },
+        Multi = false,
+        Default = "Jugadores",
+    }):OnChanged(function(v) S.aimMode = (v == "Jugadores") and "Jugadores" or "Enemigos" end)
+
+    aimSection:AddDropdown("AimPart", {
+        Title = "Parte del Cuerpo",
+        Values = { "Head", "HumanoidRootPart", "UpperTorso" },
+        Multi = false,
+        Default = "Head",
+    }):OnChanged(function(v) S.aimPart = v end)
+
+    aimSection:AddDropdown("AimKey", {
+        Title = "Botón de Apuntado",
+        Values = { "Clic Derecho", "Clic Izquierdo" },
+        Multi = false,
+        Default = "Clic Derecho",
+    }):OnChanged(function(v) S.aimKey = v end)
+
+    aimSection:AddSlider("AimFOV", {
+        Title = "FOV (Área de búsqueda)",
+        Default = 150, Min = 20, Max = 800, Rounding = 1,
+    }):OnChanged(function(v) S.aimFOV = v end)
+
+    aimSection:AddSlider("AimSmooth", {
+        Title = "Suavidad",
+        Default = 25, Min = 5, Max = 100, Rounding = 1,
+    }):OnChanged(function(v) S.aimSmooth = v / 100 end)
+
+    aimSection:AddToggle("ShowFOV", { Title = "Mostrar Círculo FOV", Default = true }):OnChanged(function(v) S.showFOV = v end)
+
+    aimSection:AddToggle("TeamCheck", { Title = "Ignorar Compañeros (Team Check)", Default = true }):OnChanged(function(v) S.teamCheck = v end)
+
+    aimSection:AddToggle("WallCheck", { Title = "No apuntar a través de paredes", Default = true }):OnChanged(function(v) S.wallCheck = v end)
+
+
+    -- --- TAB VISUALS ---
+    local espSection = Tabs.Visuals:AddSection("ESP Box")
+
+    espSection:AddToggle("EspPlayers", { Title = "ESP Jugadores", Default = true }):OnChanged(function(v) S.espPlayers = v end)
+    espSection:AddToggle("EspEnemies", { Title = "ESP Enemigos", Default = false }):OnChanged(function(v) S.espEnemies = v end)
+    espSection:Add
